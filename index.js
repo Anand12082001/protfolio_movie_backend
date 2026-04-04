@@ -1,6 +1,7 @@
 // Packages
 import express from "express";
 import cookieParser from "cookie-parser";
+import cors from "cors";
 import dotenv from "dotenv";
 import path from "path";
 
@@ -18,6 +19,12 @@ connectDB();
 const app = express();
 
 // middlewares
+app.use(
+  cors({
+    origin: true,
+    credentials: true,
+  })
+);
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
